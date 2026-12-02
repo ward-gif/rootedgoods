@@ -1,0 +1,90 @@
+{
+ "pad": "/custom-form/send",
+ "dataLayerFormEvents": [],
+ "gtmFormEventsMetFormId": 0,
+ "verzamelverzoeken": [
+  {
+   "en": "form_submit",
+   "formId": "",
+   "host": "https://www.google.com/rmkt/collect/18482560146/"
+  },
+  {
+   "en": "form_submit",
+   "formId": "",
+   "host": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/18482560146/"
+  },
+  {
+   "en": "form_start",
+   "formId": "",
+   "host": "https://www.google.com/rmkt/collect/18482560146/"
+  },
+  {
+   "en": "form_start",
+   "formId": "",
+   "host": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/18482560146/"
+  },
+  {
+   "en": "conversion",
+   "formId": "",
+   "host": "https://www.googleadservices.com/ccm/conversion/18482560146/"
+  },
+  {
+   "en": "conversion",
+   "formId": "",
+   "host": "https://www.google.com/pagead/1p-conversion/18482560146/"
+  },
+  {
+   "en": "generate_lead",
+   "formId": "",
+   "host": "https://region1.analytics.google.com/measurement/conversion"
+  },
+  {
+   "en": "form_submit",
+   "formId": "",
+   "host": "https://www.google.com/rmkt/collect/18482560146/"
+  },
+  {
+   "en": "form_submit",
+   "formId": "",
+   "host": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/18482560146/"
+  },
+  {
+   "en": "form_start",
+   "formId": "",
+   "host": "https://www.google.com/rmkt/collect/18482560146/"
+  },
+  {
+   "en": "form_start",
+   "formId": "",
+   "host": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/18482560146/"
+  },
+  {
+   "en": "conversion",
+   "formId": "",
+   "host": "https://www.googleadservices.com/ccm/conversion/18482560146/"
+  },
+  {
+   "en": "conversion",
+   "formId": "",
+   "host": "https://www.googleadservices.com/pagead/conversion/18482560146/"
+  },
+  {
+   "en": "generate_lead",
+   "formId": "offerte-aanvraag",
+   "host": "https://region1.analytics.google.com/g/collect"
+  },
+  {
+   "en": "page_view",
+   "formId": "",
+   "host": "https://region1.analytics.google.com/g/collect"
+  },
+  {
+   "en": "generate_lead",
+   "formId": "",
+   "host": "https://region1.analytics.google.com/measurement/conversion"
+  }
+ ],
+ "onderschept": [
+  "POST onderschept, niet verstuurd: https://rootedgoods.eu/custom-form/send"
+ ]
+}

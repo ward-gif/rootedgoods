@@ -3820,22 +3820,138 @@ body.is-ctl-product {
   }
 }
 
-/* Prijs-filter: €-teken netjes in het invoerveld i.p.v. een wit blok dat over
-   de rand valt. Parent relative zodat de unit absoluut gepositioneerd kan. */
-.filter-range-min,
-.filter-range-max {
-  position: relative;
+/* Prijsfilter: altijd open, als één pil bovenaan de PLP en de zoekresultaten.
+   Stond dichtgeklapt achter een "Prijs"-knop, en dat kostte een klik voor het
+   enige filter dat er nog is (de "Made in Europe"-multiselect verbergen we
+   hierboven, dus de prijs is de hele filterrij). Erger: de geopende dropdown
+   lag OVER de paginering heen. Gemeten op 2 december 2026, alle-producten op
+   1512px breed: dropdown-onderkant 488px, actiebalk begon op 446px -- 42px
+   overlap, precies wat op de schermafbeelding te zien was.
+
+   Waarom !important op de dropdown. We zetten hierboven al `position: static`
+   op .filter-panel-item-dropdown, maar Bootstrap/Popper schrijft bij het
+   openen een INLINE `position: absolute; inset: 0 auto auto 0;
+   transform: translate3d(...)` op het element, en inline wint van een gewone
+   regel in dit bestand. Alleen !important komt daar nog overheen. Gemeten:
+   zonder !important bleef de computed position `absolute` staan.
+
+   De knop gaat weg en "Prijs" komt terug als ::before op de rij zelf; de
+   woorden "Minimaal"/"Maximaal" uit Shopware zetten we op font-size 0 in
+   plaats van display:none, zodat ze het label van het invoerveld blijven
+   voor een schermlezer, en "van"/"tot" komen als ::before terug. Getest:
+   een waarde invullen laadt de lijst nog gewoon via ajax (URL kreeg
+   min-price=25) en de actieve-filterchip verschijnt zoals altijd.
+   Onder ~320px kolombreedte wikkelt de pil naar twee regels (40px -> 63px)
+   in plaats van af te lopen. */
+.filter-panel .filter-range.filter-panel-item {
+  display: inline-flex;
+  flex: 0 0 auto;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+  max-width: 100%;
+  padding: 0.25rem 0.75rem 0.25rem 1rem;
+  border: 1px solid #EAE3D7;
+  border-radius: 999px;
+  background-color: #ffffff;
 }
-.filter-range-unit {
+.filter-panel .filter-range.filter-panel-item::before {
+  content: "Prijs";
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1;
+  color: #2d4528;
+  white-space: nowrap;
+}
+.filter-panel .filter-range > .filter-panel-item-toggle.btn {
+  display: none !important;
+}
+.filter-panel .filter-range > .filter-range-dropdown {
+  display: block !important;
+  position: static !important;
+  inset: auto !important;
+  transform: none !important;
+  float: none !important;
+  width: max-content !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+.filter-panel .filter-range .filter-range-container {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 0.95rem;
+  /* Het thema zet hier 16px padding boven en onder; dat maakte de pil 74px
+     hoog in plaats van 40px, bijna het dubbele van de sorteer-pil (32px). */
+  padding: 0 !important;
+}
+.filter-panel .filter-range .filter-range-min,
+.filter-panel .filter-range .filter-range-max {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0;
+  font-size: 0;            /* verbergt "Minimaal"/"Maximaal", blijft wel het a11y-label */
+  line-height: 1;
+}
+.filter-panel .filter-range .filter-range-min::before { content: "van"; }
+.filter-panel .filter-range .filter-range-max::before { content: "tot"; }
+.filter-panel .filter-range .filter-range-min::before,
+.filter-panel .filter-range .filter-range-max::before {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1;
+  color: #6f6a62;
+  white-space: nowrap;
+}
+.filter-panel .filter-range .filter-range-min .form-control,
+.filter-panel .filter-range .filter-range-max .form-control {
+  width: 76px;
+  height: 30px;
+  min-height: 0;
+  padding: 0 1.4rem 0 0.65rem;   /* rechts ruimte voor het euroteken */
+  border: 1px solid #EAE3D7;
+  border-radius: 999px;
+  background-color: #FBF7F5;
+  color: #2d4528;
+  font-size: 0.8125rem;
+  line-height: 30px;
+  box-shadow: none;
+}
+.filter-panel .filter-range .filter-range-min .form-control:focus,
+.filter-panel .filter-range .filter-range-max .form-control:focus {
+  border-color: #ad6331;
+  background-color: #ffffff;
+  outline: none;
+  box-shadow: none;
+}
+/* Euroteken in het veld i.p.v. een wit blok dat over de rand valt. Links
+   uitlijnen kan niet: de unit is een broertje van het input-veld binnen het
+   label, dus links viel 'ie boven op de "van"/"tot" uit de ::before. */
+.filter-panel .filter-range .filter-range-unit {
   position: absolute;
-  bottom: 1px;
-  right: 1px;
-  height: 26px;
-  line-height: 26px;
-  font-size: 14px;
-  padding: 0 10px;
-  background-color: transparent;
-  border-radius: 0;
+  top: 50%;
+  right: 0.6rem;
+  bottom: auto;
+  left: auto;
+  height: auto;
+  padding: 0;
+  transform: translateY(-50%);
+  font-size: 0.8125rem;
+  line-height: 1;
+  color: #6f6a62;
+  background: transparent;
+  pointer-events: none;
+}
+/* Het liggende streepje tussen de twee velden: overbodig naast van/tot. */
+.filter-panel .filter-range .filter-range-divider {
+  display: none;
 }
 
 /* PLP-paginering — ronde page-labels, actieve in terracotta. */
@@ -7792,7 +7908,9 @@ h2.rg-faq-cat,
   max-width: 1080px;
 }
 h1.rg-contact-head__title,
-.cms-element-text h1.rg-contact-head__title {
+h2.rg-contact-head__title,
+.cms-element-text h1.rg-contact-head__title,
+.cms-element-text h2.rg-contact-head__title {
   font-family: 'Playfair Display', serif;
   font-weight: 800;
   color: #2d4528;
@@ -7809,6 +7927,12 @@ h1.rg-contact-head__title,
   text-wrap: balance;   /* evenwichtige regels i.p.v. rafelig */
 }
 .rg-contact-head__sub a { color: #ad6331; text-decoration: underline; text-underline-offset: 2px; }
+/* Inline-variant (blokken-def/offerte-inline.html): kop boven het offerteformulier op
+   een andere pagina dan /offerte. Iets compacter dan de paginakop, en met lucht
+   boven zich omdat er een ander blok voor staat. */
+.rg-contact-head--inline { padding-top: clamp(2rem, 1.5rem + 2vw, 3.5rem); padding-bottom: 1.25rem; }
+.rg-contact-head--inline .rg-contact-head__title { font-size: clamp(1.7rem, 1.3rem + 1.6vw, 2.4rem); }
+.rg-contact-head--inline .rg-contact-head__sub { margin-inline: auto; }
 /* Team-blok gecentreerd onder de sub (inline-flex centert via text-align) */
 .rg-contact-head .rg-team {
   margin-top: 1.1rem;

@@ -1,0 +1,94 @@
+{
+ "A-offerte-live": {
+  "pad": "/offerte",
+  "forms": [
+   {
+    "formDomId": "form_018e5c1092a47207896e05675fea9324",
+    "cioFormId": "018e5c1092a47207896e05675fea9324",
+    "knop": "Vraag offerte aan",
+    "actie": "https://rootedgoods.eu/custom-form/send",
+    "breedte": 743,
+    "boven": 513
+   }
+  ],
+  "kop": {
+   "tag": "H1",
+   "tekst": "Vraag je offerte aan",
+   "fontSize": "48px",
+   "fontFamily": "\"Playfair Display\", serif",
+   "kleur": "rgb(45, 69, 40)"
+  },
+  "subBreedte": 731,
+  "horizontaleScroll": false,
+  "stray": 0
+ },
+ "B-contact-live": {
+  "pad": "/contact",
+  "forms": [
+   {
+    "formDomId": "form_2c60f73e01c446da9fe6e7e55df9749a",
+    "cioFormId": "2c60f73e01c446da9fe6e7e55df9749a",
+    "knop": "Versturen",
+    "actie": "https://rootedgoods.eu/custom-form/send",
+    "breedte": 743,
+    "boven": 568
+   }
+  ],
+  "kop": {
+   "tag": "H1",
+   "tekst": "Neem contact op",
+   "fontSize": "48px",
+   "fontFamily": "\"Playfair Display\", serif",
+   "kleur": "rgb(45, 69, 40)"
+  },
+  "subBreedte": 731,
+  "horizontaleScroll": false,
+  "stray": 0
+ },
+ "C-andere-pagina-desktop": {
+  "pad": "/eindejaarsgeschenken",
+  "forms": [
+   {
+    "formDomId": "form_018e5c1092a47207896e05675fea9324",
+    "cioFormId": "018e5c1092a47207896e05675fea9324",
+    "knop": "Vraag offerte aan",
+    "actie": "https://rootedgoods.eu/custom-form/send",
+    "breedte": 743,
+    "boven": 434
+   }
+  ],
+  "kop": {
+   "tag": "H2",
+   "tekst": "Vraag een offerte aan",
+   "fontSize": "38.4px",
+   "fontFamily": "\"Playfair Display\", serif",
+   "kleur": "rgb(45, 69, 40)"
+  },
+  "subBreedte": 731,
+  "horizontaleScroll": false,
+  "stray": 0
+ },
+ "D-andere-pagina-mobiel": {
+  "pad": "/eindejaarsgeschenken",
+  "forms": [
+   {
+    "formDomId": "form_018e5c1092a47207896e05675fea9324",
+    "cioFormId": "018e5c1092a47207896e05675fea9324",
+    "knop": "Vraag offerte aan",
+    "actie": "https://rootedgoods.eu/custom-form/send",
+    "breedte": 302,
+    "boven": 373
+   }
+  ],
+  "kop": {
+   "tag": "H2",
+   "tekst": "Vraag een offerte aan",
+   "fontSize": "27.2px",
+   "fontFamily": "\"Playfair Display\", serif",
+   "kleur": "rgb(45, 69, 40)"
+  },
+  "subBreedte": 350,
+  "horizontaleScroll": false,
+  "stray": 0
+ }
+}

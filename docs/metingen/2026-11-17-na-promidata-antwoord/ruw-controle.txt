@@ -1,0 +1,32 @@
+2026-11-17 14:49:22
+google 1 tls 0.072306 ttfb 0.132406 totaal 0.152606 http 200 bytes 87288
+pdp 1 tls 0.161070 ttfb 1.196333 totaal 1.302765 http 200 bytes 314442
+allcss 1 tls 0.116988 ttfb 0.267584 totaal 0.386563 http 200 bytes 533524
+google 1 tls 0.075616 ttfb 0.146517 totaal 0.161447 http 200 bytes 87181
+pdp 1 tls 0.099477 ttfb 0.216835 totaal 0.308814 http 200 bytes 314442
+allcss 1 tls 0.123181 ttfb 0.225558 totaal 0.347215 http 200 bytes 533524
+google 1 tls 0.058397 ttfb 0.125826 totaal 0.140333 http 200 bytes 87257
+pdp 1 tls 0.099870 ttfb 0.198373 totaal 0.300045 http 200 bytes 314442
+allcss 1 tls 0.103839 ttfb 0.206035 totaal 0.321497 http 200 bytes 533524
+google 1 tls 0.064921 ttfb 0.127891 totaal 0.139924 http 200 bytes 87233
+pdp 1 tls 0.101062 ttfb 0.197984 totaal 0.300567 http 200 bytes 314442
+allcss 1 tls 0.105732 ttfb 0.201480 totaal 0.334971 http 200 bytes 533524
+google 1 tls 0.063003 ttfb 0.136636 totaal 0.150326 http 200 bytes 87289
+pdp 1 tls 0.114524 ttfb 0.216158 totaal 0.324629 http 200 bytes 314442
+allcss 1 tls 0.128593 ttfb 0.225594 totaal 0.356022 http 200 bytes 533524
+google 1 tls 0.062321 ttfb 0.131052 totaal 0.144270 http 200 bytes 87133
+pdp 1 tls 0.103437 ttfb 0.196597 totaal 0.293875 http 200 bytes 314442
+allcss 1 tls 0.109900 ttfb 0.231988 totaal 0.361137 http 200 bytes 533524
+google 1 tls 0.068085 ttfb 0.141017 totaal 0.156269 http 200 bytes 87255
+pdp 1 tls 0.108624 ttfb 0.191378 totaal 0.292602 http 200 bytes 314442
+allcss 1 tls 0.110247 ttfb 0.207433 totaal 0.331157 http 200 bytes 533524
+google 1 tls 0.065356 ttfb 0.125013 totaal 0.138255 http 200 bytes 87218
+pdp 1 tls 0.119754 ttfb 0.243892 totaal 0.345880 http 200 bytes 314442
+allcss 1 tls 0.112130 ttfb 0.200181 totaal 0.318880 http 200 bytes 533524
+google 1 tls 0.065288 ttfb 0.126666 totaal 0.140033 http 200 bytes 87174
+pdp 1 tls 0.150597 ttfb 0.252790 totaal 0.354301 http 200 bytes 314442
+allcss 1 tls 0.105594 ttfb 0.218063 totaal 0.346428 http 200 bytes 533524
+google 1 tls 0.061943 ttfb 0.129526 totaal 0.142019 http 200 bytes 87295
+pdp 1 tls 0.115688 ttfb 0.217896 totaal 0.314270 http 200 bytes 314442
+allcss 1 tls 0.104716 ttfb 0.198335 totaal 0.313660 http 200 bytes 533524
+2026-11-17 14:51:32

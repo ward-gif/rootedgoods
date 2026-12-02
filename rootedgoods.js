@@ -908,14 +908,21 @@ document.addEventListener('DOMContentLoaded', function () {
  * -- aanpassen in de form-instellingen zou dus overal veranderen. EERST
  * gescoped op .block-cioform-container, maar dat bleek een generieke
  * wrapper-class voor ELK custom-formulier (ook het contactformulier kreeg
- * zo per ongeluk hetzelfde label) -- nu op het pad zelf, dat is wél uniek
- * voor deze pagina. Echte tekst-node (geen CSS-content-trucje) -> blijft
- * correct voor screenreaders. */
+ * zo per ongeluk hetzelfde label). Daarna op het pad /offerte, maar dan
+ * kreeg een offerteformulier op een andere pagina weer "Versturen".
+ * Nu op het formulier zelf: de verborgen cioFormId van het offerteformulier.
+ * Dezelfde id staat ook in GTM (trigger "Verzending offerte aanvraag
+ * formulier"), dus waar dit label staat, telt het ook als generate_lead.
+ * Echte tekst-node (geen CSS-content-trucje) -> blijft correct voor
+ * screenreaders. */
 (function () {
-  if (window.location.pathname.replace(/\/+$/, '') !== '/offerte') return;
-  var btn = document.querySelector('.block-cioform-container form > button[type="submit"]');
-  if (!btn) return;
-  btn.textContent = 'Vraag offerte aan';
+  var OFFERTE_FORM_ID = '018e5c1092a47207896e05675fea9324';
+  document.querySelectorAll('.block-cioform-container form').forEach(function (form) {
+    var id = form.querySelector('input[name="cioFormId"]');
+    if (!id || id.value !== OFFERTE_FORM_ID) return;
+    var btn = form.querySelector(':scope > button[type="submit"]');
+    if (btn) btn.textContent = 'Vraag offerte aan';
+  });
 })();
 
 
